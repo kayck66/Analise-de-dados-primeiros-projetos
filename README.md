@@ -560,7 +560,7 @@ __Desafio__
 -> _Meu primeiro passo foi utilizar o pandas para extrair os dados do arquivo no jupyter do visual studio code_ 
 
 e utilizei esse codigo:
-####import pandas as pd 
+import pandas as pd 
 
 tabela = pd.read_excel("Vendas.xlsx")
 display(tabela)
@@ -570,11 +570,206 @@ display(tabela)
 
 Para isso foi necessário pegar o faturamento total do valor final de cada produto; utilizei esse código
 
-#### faturamento_total= tabela["Valor Final"].sum()
+faturamento_total= tabela["Valor Final"].sum()
 print(faturamento_total)
 
 Resultado do cálculo: __55895__
 
 ## Passo 3 - Começando a análise top -> down
 
+Aqui começarei a primeira análise prévia da listagem, onde observei a ID loja e o valor final. Assim descobrindo qual vende mais, e quem menos.
+
+Abaixo está o código:
+
+faturamento_por_loja = tabela[["ID Loja", "Valor Final"]].groupby("ID Loja").sum()
+display(faturamento_por_loja)
+
+Resultado:
+
+
+<div>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Valor Final</th>
+    </tr>
+    <tr>
+      <th>ID Loja</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Bourbon Shopping SP</th>
+      <td>4386</td>
+    </tr>
+    <tr>
+      <th>Center Shopping Uberlândia</th>
+      <td>2994</td>
+    </tr>
+    <tr>
+      <th>Iguatemi Campinas</th>
+      <td>41720</td>
+    </tr>
+    <tr>
+      <th>Iguatemi Esplanada</th>
+      <td>2473</td>
+    </tr>
+    <tr>
+      <th>Norte Shopping</th>
+      <td>4322</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+## Passo 4 - Entrar no detalhe para entender
+
+Aqui analisarei qual produto vende mais, e por que ele vende. E ver qual loja está com mais lucros de cada produto
+
+E esse foi o código:
+
+faturamento_por_produto = tabela[["ID Loja", "Produto", "Valor Final"]].groupby(["ID Loja", "Produto"]).sum()
+display(faturamento_por_produto)
+
+Resultado: 
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th></th>
+      <th>Valor Final</th>
+    </tr>
+    <tr>
+      <th>ID Loja</th>
+      <th>Produto</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th rowspan="5" valign="top">Bourbon Shopping SP</th>
+      <th>Bermuda</th>
+      <td>750</td>
+    </tr>
+    <tr>
+      <th>Bermuda Estampa</th>
+      <td>1183</td>
+    </tr>
+    <tr>
+      <th>Bermuda Linho</th>
+      <td>195</td>
+    </tr>
+    <tr>
+      <th>Bermuda Listrado</th>
+      <td>1793</td>
+    </tr>
+    <tr>
+      <th>Bermuda Xadrez</th>
+      <td>465</td>
+    </tr>
+    <tr>
+      <th rowspan="4" valign="top">Center Shopping Uberlândia</th>
+      <th>Bermuda Estampa</th>
+      <td>338</td>
+    </tr>
+    <tr>
+      <th>Bermuda Linho</th>
+      <td>780</td>
+    </tr>
+    <tr>
+      <th>Bermuda Listrado</th>
+      <td>326</td>
+    </tr>
+    <tr>
+      <th>Bermuda Xadrez</th>
+      <td>1550</td>
+    </tr>
+    <tr>
+      <th rowspan="6" valign="top">Iguatemi Campinas</th>
+      <th>Bermuda</th>
+      <td>1200</td>
+    </tr>
+    <tr>
+      <th>Bermuda Estampa</th>
+      <td>845</td>
+    </tr>
+    <tr>
+      <th>Bermuda Linho</th>
+      <td>1170</td>
+    </tr>
+    <tr>
+      <th>Bermuda Liso</th>
+      <td>36581</td>
+    </tr>
+    <tr>
+      <th>Bermuda Listrado</th>
+      <td>1304</td>
+    </tr>
+    <tr>
+      <th>Bermuda Xadrez</th>
+      <td>620</td>
+    </tr>
+    <tr>
+      <th rowspan="4" valign="top">Iguatemi Esplanada</th>
+      <th>Bermuda</th>
+      <td>150</td>
+    </tr>
+    <tr>
+      <th>Bermuda Estampa</th>
+      <td>338</td>
+    </tr>
+    <tr>
+      <th>Bermuda Linho</th>
+      <td>1365</td>
+    </tr>
+    <tr>
+      <th>Bermuda Xadrez</th>
+      <td>620</td>
+    </tr>
+    <tr>
+      <th rowspan="5" valign="top">Norte Shopping</th>
+      <th>Bermuda</th>
+      <td>1350</td>
+    </tr>
+    <tr>
+      <th>Bermuda Estampa</th>
+      <td>845</td>
+    </tr>
+    <tr>
+      <th>Bermuda Linho</th>
+      <td>390</td>
+    </tr>
+    <tr>
+      <th>Bermuda Listrado</th>
+      <td>652</td>
+    </tr>
+    <tr>
+      <th>Bermuda Xadrez</th>
+      <td>1085</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+## Passo 5 - final da análise 
+
+Finalmente depois dos cáluculos a roupa "bermuda liso" vende mais na loja de Iguatemi campinas. Para solucionar esse problema nas outras lojas, é indicado que vendam as mesmas peças de roupa, assim poderam faturar mais. E uma dica é ouvir as escolhas do público
 
