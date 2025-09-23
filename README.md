@@ -1,4 +1,6 @@
+<div style= "display: inline_block"><br/>
 <img align="center"alt= "phyton" src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"><img/> 
+</div><br/>
 
 # Seja bem vindo ao meu primeiro código de análista de dados
 
