@@ -22,6 +22,7 @@ __Desafio__
 
  • _Informações Disponíveis: Base e Vendas_
 
+## Abaixo está a planilha organizada de lojas, e seus produtos
  
 <div>
 
@@ -555,3 +556,25 @@ __Desafio__
   </tbody>
 </table>
 </div>
+
+-> _Meu primeiro passo foi utilizar o pandas para extrair os dados do arquivo no jupyter do visual studio code_ 
+
+e utilizei esse codigo:
+####import pandas as pd 
+
+tabela = pd.read_excel("Vendas.xlsx")
+display(tabela)
+
+
+## Passo 2 -  Pegar um panorama geral sobre a base de dados
+
+Para isso foi necessário pegar o faturamento total do valor final de cada produto; utilizei esse código
+
+#### faturamento_total= tabela["Valor Final"].sum()
+print(faturamento_total)
+
+Resultado do cálculo: __55895__
+
+## Passo 3 - Começando a análise top -> down
+
+
